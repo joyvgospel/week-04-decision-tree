@@ -1,0 +1,26 @@
+{
+  "first_successful_configuration": {
+    "max_depth": 3,
+    "random_state": 42
+  },
+  "test_accuracy_for_baseline_record_only": 0.9722222222222222,
+  "test_macro_f1_for_baseline_record_only": 0.9751724137931035,
+  "confusion_matrix": [
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      1,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      9
+    ]
+  ],
+  "note": "Saved as the first baseline run before running the later depth/leaf grid search. Do not use this baseline test score to tune."
+}

@@ -1,0 +1,80 @@
+{
+  "split": {
+    "dataset": "sklearn.datasets.load_wine()",
+    "rows": 178,
+    "features": 13,
+    "classes": 3,
+    "split": "stratified 60% train / 20% development / 20% held-out test",
+    "random_state": 42,
+    "train_rows": 106,
+    "development_rows": 36,
+    "held_out_test_rows": 36
+  },
+  "best_depth_from_required_comparison": 5,
+  "best_grid_parameters": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "best_training_cv_macro_f1": 0.9708725261666439,
+  "selected_tree_depth": 3,
+  "selected_tree_leaf_count": 7,
+  "held_out_test_metrics": {
+    "accuracy": 0.9444444444444444,
+    "macro_precision": 0.9500000000000001,
+    "macro_recall": 0.9500000000000001,
+    "macro_f1": 0.9500000000000001
+  },
+  "manual_class_0_metrics": {
+    "class": "class_0",
+    "true_positive": 11,
+    "false_positive": 1,
+    "false_negative": 1,
+    "manual_precision": 0.9166666666666666,
+    "manual_recall": 0.9166666666666666
+  },
+  "regression_metric_cases": [
+    {
+      "case_id": "REG-01-normal",
+      "actual": [
+        3.0,
+        -0.5,
+        2.0,
+        7.0
+      ],
+      "predicted": [
+        2.5,
+        0.0,
+        2.0,
+        8.0
+      ],
+      "expected_mae": 0.5,
+      "actual_mae": 0.5,
+      "passed": true
+    },
+    {
+      "case_id": "REG-02-perfect-boundary",
+      "actual": [
+        0.0
+      ],
+      "predicted": [
+        0.0
+      ],
+      "expected_mae": 0.0,
+      "actual_mae": 0.0,
+      "passed": true
+    }
+  ],
+  "class_errors": [
+    {
+      "actual_class": "class_0",
+      "predicted_class": "class_1",
+      "count": 1
+    },
+    {
+      "actual_class": "class_1",
+      "predicted_class": "class_0",
+      "count": 1
+    }
+  ],
+  "test_cases_all_passed": true
+}

@@ -1,0 +1,6 @@
+case_id,input,expected_behavior,actual_behavior,result
+CLS-01-confusion-matrix-count,held-out labels and predictions; n=36,3x3 matrix; sum equals held-out sample count,"shape=(3, 3); sum=36; test_n=36",PASS
+CLS-02-allowed-class-membership,"[0, 1, 2]","Every predicted label belongs to {0, 1, 2}","predicted labels=[0, 1, 2]",PASS
+CLS-03-manual-class-0-metrics,"{'class': 'class_0', 'true_positive': 11, 'false_positive': 1, 'false_negative': 1, 'manual_precision': 0.9166666666666666, 'manual_recall': 0.9166666666666666}","Precision and recall each lie in [0, 1]",precision=0.916667; recall=0.916667,PASS
+REG-01-normal,"actual=[3.0, -0.5, 2.0, 7.0]; predicted=[2.5, 0.0, 2.0, 8.0]",MAE=0.5,MAE=0.5,PASS
+REG-02-perfect-boundary,actual=[0.0]; predicted=[0.0],MAE=0.0,MAE=0.0,PASS

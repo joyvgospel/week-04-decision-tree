@@ -1,0 +1,3 @@
+case_id,actual,predicted,expected_mae,actual_mae,passed
+REG-01-normal,"[3.0, -0.5, 2.0, 7.0]","[2.5, 0.0, 2.0, 8.0]",0.5,0.5,True
+REG-02-perfect-boundary,[0.0],[0.0],0.0,0.0,True

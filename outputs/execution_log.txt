@@ -1,0 +1,178 @@
+$ /opt/pyvenv/bin/python walkthrough/walkthrough.py
+Exit code: 0
+WEEK 3 WALKTHROUGH
+==================
+distance=10, predicted=70, actual=75, absolute_error=5
+distance=30, predicted=130, actual=120, absolute_error=10
+Polynomial terms [a, b, a^2, ab, b^2]: [2.0, 3.0, 4.0, 6.0, 9.0]
+KNN prediction for query 6: 25.0
+threshold=0.5: labels=[0, 0, 1, 1]
+threshold=0.6: labels=[0, 0, 0, 1]
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+$ /opt/pyvenv/bin/python baseline_run.py
+Exit code: 0
+{
+  "first_successful_configuration": {
+    "max_depth": 3,
+    "random_state": 42
+  },
+  "test_accuracy_for_baseline_record_only": 0.9722222222222222,
+  "test_macro_f1_for_baseline_record_only": 0.9751724137931035,
+  "confusion_matrix": [
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      1,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      9
+    ]
+  ],
+  "note": "Saved as the first baseline run before running the later depth/leaf grid search. Do not use this baseline test score to tune."
+}
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+$ /opt/pyvenv/bin/python main.py
+Exit code: 0
+WEEK 4 DECISION TREE EXPERIMENT COMPLETE
+{
+  "split": {
+    "dataset": "sklearn.datasets.load_wine()",
+    "rows": 178,
+    "features": 13,
+    "classes": 3,
+    "split": "stratified 60% train / 20% development / 20% held-out test",
+    "random_state": 42,
+    "train_rows": 106,
+    "development_rows": 36,
+    "held_out_test_rows": 36
+  },
+  "best_depth_from_required_comparison": 5,
+  "best_grid_parameters": {
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "best_training_cv_macro_f1": 0.9708725261666439,
+  "selected_tree_depth": 3,
+  "selected_tree_leaf_count": 7,
+  "held_out_test_metrics": {
+    "accuracy": 0.9444444444444444,
+    "macro_precision": 0.9500000000000001,
+    "macro_recall": 0.9500000000000001,
+    "macro_f1": 0.9500000000000001
+  },
+  "manual_class_0_metrics": {
+    "class": "class_0",
+    "true_positive": 11,
+    "false_positive": 1,
+    "false_negative": 1,
+    "manual_precision": 0.9166666666666666,
+    "manual_recall": 0.9166666666666666
+  },
+  "regression_metric_cases": [
+    {
+      "case_id": "REG-01-normal",
+      "actual": [
+        3.0,
+        -0.5,
+        2.0,
+        7.0
+      ],
+      "predicted": [
+        2.5,
+        0.0,
+        2.0,
+        8.0
+      ],
+      "expected_mae": 0.5,
+      "actual_mae": 0.5,
+      "passed": true
+    },
+    {
+      "case_id": "REG-02-perfect-boundary",
+      "actual": [
+        0.0
+      ],
+      "predicted": [
+        0.0
+      ],
+      "expected_mae": 0.0,
+      "actual_mae": 0.0,
+      "passed": true
+    }
+  ],
+  "class_errors": [
+    {
+      "actual_class": "class_0",
+      "predicted_class": "class_1",
+      "count": 1
+    },
+    {
+      "actual_class": "class_1",
+      "predicted_class": "class_0",
+      "count": 1
+    }
+  ],
+  "test_cases_all_passed": true
+}
+
+SHALLOW VS UNRESTRICTED
+          model  train_accuracy  development_accuracy  train_macro_f1  development_macro_f1  tree_depth  leaf_count
+shallow_depth_3        0.990566              1.000000        0.990334              1.000000           3           5
+   unrestricted        1.000000              0.972222        1.000000              0.974013           4           6
+
+CONTROLLED DEPTH VARIATION
+   max_depth  train_macro_f1  development_macro_f1  train_development_gap
+           1        0.516314              0.509550               0.006765
+           3        0.990334              1.000000              -0.009666
+           5        1.000000              0.974013               0.025987
+unrestricted        1.000000              0.974013               0.025987
+
+TEST REPORT
+                        case_id result
+  CLS-01-confusion-matrix-count   PASS
+CLS-02-allowed-class-membership   PASS
+  CLS-03-manual-class-0-metrics   PASS
+                  REG-01-normal   PASS
+        REG-02-perfect-boundary   PASS
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

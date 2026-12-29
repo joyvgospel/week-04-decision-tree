@@ -1,0 +1,11 @@
+{
+  "dataset": "sklearn.datasets.load_wine()",
+  "rows": 178,
+  "features": 13,
+  "classes": 3,
+  "split": "stratified 60% train / 20% development / 20% held-out test",
+  "random_state": 42,
+  "train_rows": 106,
+  "development_rows": 36,
+  "held_out_test_rows": 36
+}

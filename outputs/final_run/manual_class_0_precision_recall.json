@@ -1,0 +1,8 @@
+{
+  "class": "class_0",
+  "true_positive": 11,
+  "false_positive": 1,
+  "false_negative": 1,
+  "manual_precision": 0.9166666666666666,
+  "manual_recall": 0.9166666666666666
+}
